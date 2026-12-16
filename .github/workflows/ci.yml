@@ -6,16 +6,12 @@ on:
     tags: ["v*"]
   pull_request:
 
-# What the test jobs install kudio from. Until a kudio that looks for
-# kudio-fast (5.2) is on PyPI, tests/test_with_kudio.py skips and only the
-# kernels are held to kudio's Python. Once 5.2 is there, KUDIO goes to
-# "kudio>=5.2" and KUDIO_REQUIRE_HOOK to "1", which makes that skip fail the run
-# instead of passing it. 0.2 comes out before kudio 5.2, so its tag waits for a
-# run on a branch that has those two lines changed and a wheel of kudio 5.2 for
-# KUDIO to point at.
+# What the test jobs install kudio from. 5.2 is the first that looks for
+# kudio-fast; under an older one tests/test_with_kudio.py skips, and
+# KUDIO_REQUIRE_HOOK makes that skip fail the run instead of passing it.
 env:
-  KUDIO: "kudio>=5.0"
-  KUDIO_REQUIRE_HOOK: "0"
+  KUDIO: "kudio>=5.2"
+  KUDIO_REQUIRE_HOOK: "1"
 
 jobs:
   lint:
