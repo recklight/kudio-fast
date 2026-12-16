@@ -1,0 +1,47 @@
+[build-system]
+requires = ["maturin>=1.9,<2"]
+build-backend = "maturin"
+
+[project]
+name = "kudio-fast"
+version = "0.2.0"
+description = "Compiled loops for kudio's speech enhancement, word error rates, min C_llr and pitch tracking"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "RL" }]
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.24"]
+keywords = ["speech enhancement", "noise reduction", "audio", "rust", "kudio"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Rust",
+    "Topic :: Multimedia :: Sound/Audio :: Analysis",
+]
+
+[project.optional-dependencies]
+# kudio 5.0 does not look for this package: tests/test_with_kudio.py skips
+# under it, and the kernels are still held to its Python
+test = ["pytest>=7", "scipy>=1.10", "kudio>=5.0"]
+
+[project.urls]
+Homepage = "https://github.com/recklight/kudio-fast"
+Issues = "https://github.com/recklight/kudio-fast/issues"
+
+[tool.maturin]
+module-name = "kudio_fast._kernels"
+python-source = "python"
+features = ["pyo3/extension-module"]
+strip = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+src = ["python"]
